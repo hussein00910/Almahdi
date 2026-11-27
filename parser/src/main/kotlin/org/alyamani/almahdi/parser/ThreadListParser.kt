@@ -28,7 +28,7 @@ object ThreadListParser {
         val id = THREAD_ID.find(li.id())?.groupValues?.get(1)?.toIntOrNull()
             ?: SiteUrls.threadIdOf(link.attr("href"))
             ?: return null
-        val title = link.text().trim()
+        val title = Text.squash(link.text()).orEmpty()
         if (title.isEmpty()) return null
 
         var replies: Int? = null
@@ -47,9 +47,10 @@ object ThreadListParser {
         return ThreadSummary(
             id = id,
             title = title,
-            author = (li.selectFirst("div.name_of_author a.username") ?: li.selectFirst("a.username"))
-                ?.text()?.trim()?.takeIf { it.isNotEmpty() },
-            postTime = li.selectFirst("div.post_time")?.text()?.trim()?.takeIf { it.isNotEmpty() },
+            author = Text.squash(
+                (li.selectFirst("div.name_of_author a.username") ?: li.selectFirst("a.username"))?.text(),
+            )?.takeIf { it.isNotEmpty() },
+            postTime = Text.squash(li.selectFirst("div.post_time")?.text())?.takeIf { it.isNotEmpty() },
             replies = replies,
             views = views,
             sticky = li.selectFirst("div.sticky") != null,

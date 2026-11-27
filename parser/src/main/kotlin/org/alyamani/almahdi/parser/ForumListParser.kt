@@ -32,7 +32,7 @@ object ForumListParser {
         val id = FORUM_ID.find(li.id())?.groupValues?.get(1)?.toIntOrNull()
             ?: SiteUrls.forumIdOf(link.attr("href"))
             ?: return null
-        val title = link.text().trim()
+        val title = Text.squash(link.text()).orEmpty()
         if (title.isEmpty()) return null
 
         var threads: Int? = null

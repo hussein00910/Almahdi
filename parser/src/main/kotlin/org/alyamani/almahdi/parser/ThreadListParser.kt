@@ -1,6 +1,7 @@
 package org.alyamani.almahdi.parser
 
 import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 /**
@@ -13,8 +14,10 @@ object ThreadListParser {
 
     private val THREAD_ID = Regex("""^thread_?(\d+)$""")
 
-    fun parse(html: String): ParseResult<Page<ThreadSummary>> {
-        val doc = Jsoup.parse(html, SiteUrls.BASE)
+    fun parse(html: String): ParseResult<Page<ThreadSummary>> =
+        parse(Jsoup.parse(html, SiteUrls.BASE))
+
+    internal fun parse(doc: Document): ParseResult<Page<ThreadSummary>> {
         val items = doc.select("li.threadbit").mapNotNull { summary(it) }
         return if (items.isEmpty()) {
             ParseResult.Failure("no li.threadbit elements found")

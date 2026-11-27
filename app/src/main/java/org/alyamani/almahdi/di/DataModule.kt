@@ -1,0 +1,18 @@
+package org.alyamani.almahdi.di
+
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import org.alyamani.almahdi.data.PageSource
+import org.alyamani.almahdi.data.SiteClient
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class DataModule {
+
+    @Binds
+    @Singleton
+    abstract fun pageSource(client: SiteClient): PageSource
+}

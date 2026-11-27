@@ -1,6 +1,7 @@
 package org.alyamani.almahdi.parser
 
 import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 /**
@@ -17,8 +18,10 @@ object ForumListParser {
 
     private val FORUM_ID = Regex("""^forum(\d+)$""")
 
-    fun parse(html: String): ParseResult<List<ForumNode>> {
-        val doc = Jsoup.parse(html, SiteUrls.BASE)
+    fun parse(html: String): ParseResult<List<ForumNode>> =
+        parse(Jsoup.parse(html, SiteUrls.BASE))
+
+    internal fun parse(doc: Document): ParseResult<List<ForumNode>> {
         val nodes = doc.select("li.forumbit_post").mapNotNull { node(it) }
         return if (nodes.isEmpty()) {
             ParseResult.Failure("no li.forumbit_post elements found")

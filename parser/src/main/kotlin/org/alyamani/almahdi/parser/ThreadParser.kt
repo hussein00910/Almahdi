@@ -1,6 +1,7 @@
 package org.alyamani.almahdi.parser
 
 import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 /**
@@ -14,8 +15,10 @@ object ThreadParser {
 
     private val POST_ID = Regex("""^post_?(\d+)$""")
 
-    fun parse(html: String): ParseResult<Page<Post>> {
-        val doc = Jsoup.parse(html, SiteUrls.BASE)
+    fun parse(html: String): ParseResult<Page<Post>> =
+        parse(Jsoup.parse(html, SiteUrls.BASE))
+
+    internal fun parse(doc: Document): ParseResult<Page<Post>> {
         val posts = doc.select("li.postbit").mapNotNull { post(it) }
         return if (posts.isEmpty()) {
             // A deleted thread, a permissions page or an error page all land here.

@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Al-Mahdi</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading…</string>
+    <string name="load_more">Load more</string>
+    <string name="subsections">Subsections</string>
+    <string name="threads">Threads</string>
+    <string name="no_sections">No sections in this language.</string>
+    <string name="section_empty">This section has nothing to show.</string>
+    <string name="offline_no_copy">No connection, and no saved copy of this page.</string>
+    <string name="showing_saved_copy">No connection — showing the saved copy.</string>
+    <string name="section_counts">Threads: %1$d · Posts: %2$d</string>
+    <string name="replies_count">%1$d replies</string>
 </resources>

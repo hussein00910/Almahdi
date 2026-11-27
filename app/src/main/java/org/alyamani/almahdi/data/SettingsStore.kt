@@ -19,15 +19,15 @@ private val Context.settings: DataStore<Preferences> by preferencesDataStore(nam
 @Singleton
 class SettingsStore @Inject constructor(
     @ApplicationContext private val context: Context,
-) {
-    val language: Flow<SiteLanguage> = context.settings.data.map { prefs ->
+) : LanguageSettings {
+    override val language: Flow<SiteLanguage> = context.settings.data.map { prefs ->
         when (prefs[LANGUAGE]) {
             SiteLanguage.EN.name -> SiteLanguage.EN
             else -> SiteLanguage.AR
         }
     }
 
-    suspend fun setLanguage(language: SiteLanguage) {
+    override suspend fun setLanguage(language: SiteLanguage) {
         context.settings.edit { it[LANGUAGE] = language.name }
     }
 

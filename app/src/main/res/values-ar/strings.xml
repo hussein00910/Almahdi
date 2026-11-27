@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">الإمام المهدي</string>
+    <string name="back">رجوع</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="load_more">تحميل المزيد</string>
+    <string name="subsections">الأقسام الفرعية</string>
+    <string name="threads">المواضيع</string>
+    <string name="no_sections">لا توجد أقسام بهذه اللغة.</string>
+    <string name="section_empty">لا يوجد في هذا القسم ما يُعرض.</string>
+    <string name="offline_no_copy">لا يوجد اتصال، ولا نسخة محفوظة من هذه الصفحة.</string>
+    <string name="showing_saved_copy">لا يوجد اتصال — تُعرض النسخة المحفوظة.</string>
+    <string name="section_counts">المواضيع: %1$d · المشاركات: %2$d</string>
+    <string name="replies_count">%1$d تعليقات</string>
 </resources>

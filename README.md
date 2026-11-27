@@ -40,6 +40,19 @@ AGP 9.0 أزال الـ DSL القديم وجعل Kotlin مدمجاً وغيّر
 إن كان Studio عندك حديثاً وأردت AGP 9، استخدم مساعد الترقية (AGP Upgrade
 Assistant)؛ لن يتغيّر شيء في كود التطبيق.
 
+## البناء الآلي (CI)
+
+`.github/workflows/android.yml` يشغّل في كل رفع ثلاث وظائف:
+
+| الوظيفة | ما تفعله |
+|---|---|
+| `parser tests (JVM)` | `:parser:test` — بلا Android SDK، أسرع إشارة على أي خطأ في المحللات |
+| `parser oracle (python)` | مشغّل التحقق المستقل على الصفحات المحفوظة (106 تأكيدات) |
+| `app tests and debug build` | `:app:testDebugUnitTest` ثم `assembleDebug`، ويرفع ملف APK كمُخرَج |
+
+هذا هو المكان الذي يُصرَّف فيه Kotlin فعلاً ويُحلّ فيه الإصدارات — وهو ما لم تستطعه
+بيئة البناء الأولى.
+
 ## البنية
 
 ```

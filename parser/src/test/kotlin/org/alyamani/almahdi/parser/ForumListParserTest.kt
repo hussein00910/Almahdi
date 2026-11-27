@@ -41,6 +41,16 @@ class ForumListParserTest {
     }
 
     @Test
+    fun frontPageSplitsIntoTheTwoLanguagesAndTheRest() {
+        val nodes = parse(Fixtures.INDEX)
+        val byLanguage = nodes.groupBy { LanguageCatalog.languageOf(it.id) }
+        assertEquals(listOf(24, 149, 186, 191), byLanguage[SiteLanguage.EN]!!.map { it.id }.sorted())
+        assertEquals(71, byLanguage[SiteLanguage.AR]!!.size)
+        // the front page lists every language; filtering is what keeps the app to two
+        assertEquals(22, byLanguage[null]!!.size)
+    }
+
+    @Test
     fun returnsFailureOnUnrelatedHtml() {
         val result = ForumListParser.parse("<html><body>x</body></html>")
         assertIs<ParseResult.Failure>(result)

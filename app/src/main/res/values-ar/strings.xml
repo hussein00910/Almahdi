@@ -18,4 +18,11 @@
     <string name="bookmarks">المفضلة</string>
     <string name="recently_read">المقروء حديثاً</string>
     <string name="library_empty">لا شيء محفوظ بعد. افتح موضوعاً واحفظه ليظهر هنا.</string>
+    <string name="search">بحث</string>
+    <string name="settings">الإعدادات</string>
+    <string name="search_runs_on_site">الموقع يطلب سؤال تحقّق قبل البحث، لذلك يُفتح البحث في صفحة الموقع نفسها. أجب عنه هناك وتظهر النتائج هنا.</string>
+    <string name="content_language">لغة المحتوى</string>
+    <string name="content_language_help">أي لغة تُعرض أقسامها. التطبيق يحمل العربية والإنجليزية.</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">الإنجليزية</string>
 </resources>

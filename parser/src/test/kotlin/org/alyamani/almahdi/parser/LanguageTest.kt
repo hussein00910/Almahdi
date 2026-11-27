@@ -30,6 +30,19 @@ class LanguageTest {
     }
 
     @Test
+    fun englishSubsectionsAreEnglish() {
+        assertEquals(SiteLanguage.EN, LanguageCatalog.languageOf(155))  // Other Translations
+        assertEquals(SiteLanguage.EN, LanguageCatalog.languageOf(69))   // Post your questions here
+    }
+
+    @Test
+    fun languageSubsectionsAreOutOfScope() {
+        assertNull(LanguageCatalog.languageOf(158))  // ترجمه‌های دیگر, inside فارسي
+        assertNull(LanguageCatalog.languageOf(147))  // the per-language channel group
+        assertNull(LanguageCatalog.languageOf(189))  // the per-language X account group
+    }
+
+    @Test
     fun englishAndExcludedSetsDoNotOverlap() {
         assertEquals(emptySet(), LanguageCatalog.englishRoots intersect LanguageCatalog.excludedRoots)
     }

@@ -8,9 +8,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import org.alyamani.almahdi.data.LibraryRepository
+import org.alyamani.almahdi.parser.SiteUrls
 import javax.inject.Inject
 
-data class SavedItem(val url: String, val title: String)
+data class SavedItem(val url: String, val title: String) {
+    /** Saved rows hold normalized thread URLs, and the reader is addressed by id. */
+    val threadId: Int? get() = SiteUrls.threadIdOf(url)
+}
 
 data class LibraryUiState(
     val bookmarks: List<SavedItem> = emptyList(),

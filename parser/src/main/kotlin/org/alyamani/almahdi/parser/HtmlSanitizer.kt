@@ -11,18 +11,23 @@ import org.jsoup.safety.Safelist
  * hand-written tag filter, because an allow-list maintained upstream is far more
  * likely to be right than one written here.
  *
- * Two things are added to it. `font` with its colour and size attributes, plus
- * `style` and `dir`, are kept because the site marks Qur'anic verses and emphasis
- * that way and stripping them would flatten the reading experience. And relative
- * URLs are resolved against the site, so an image written as `images/x.png` still
- * loads once the HTML is out of its original page.
+ * Two things are added to it. `font` with its colour and size attributes, and `dir`,
+ * are kept because the site marks Qur'anic verses and text direction that way and
+ * stripping them would flatten the reading experience. And relative URLs are
+ * resolved against the site, so an image written as `images/x.png` still loads once
+ * the HTML is out of its original page.
+ *
+ * `style` is deliberately NOT allowed. Post bodies are written by forum members and
+ * the reader renders them in a WebView, where arbitrary CSS can cover the screen
+ * (`position: fixed`), hide content (`display: none`) or blow up the type. `font`
+ * colour and size cover what the site's own formatting actually needs.
  */
 object HtmlSanitizer {
 
     private val safelist: Safelist = Safelist.relaxed()
         .addTags("font")
         .addAttributes("font", "color", "size", "face")
-        .addAttributes(":all", "style", "dir")
+        .addAttributes(":all", "dir")
         .preserveRelativeLinks(false)
 
     fun clean(html: String, baseUrl: String = SiteUrls.BASE): String =

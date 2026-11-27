@@ -17,7 +17,11 @@ class SectionParserTest {
     fun readsSubsectionsAndThreadsFromOnePage() {
         val section = parse(Fixtures.FORUM_F24)
         assertEquals(2, section.subforums.size)
-        assertEquals(40, section.threads.size)
+        assertEquals(20, section.threads.size)
+        assertEquals(20, section.pinned.size)
+        // the two groups never share a row
+        val listIds = section.threads.map { it.id }.toSet()
+        assertTrue(section.pinned.none { it.id in listIds })
         assertEquals("${SiteUrls.BASE}/forumdisplay.php?f=24&page=2", section.nextUrl)
     }
 
@@ -26,6 +30,7 @@ class SectionParserTest {
         val section = parse(Fixtures.INDEX)
         assertEquals(97, section.subforums.size)
         assertTrue(section.threads.isEmpty())
+        assertTrue(section.pinned.isEmpty())
     }
 
     @Test

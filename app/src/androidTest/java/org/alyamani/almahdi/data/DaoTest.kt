@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.alyamani.almahdi.data.db.AppDatabase
-import org.alyamani.almahdi.data.db.CachedPageEntity
 import org.alyamani.almahdi.data.db.RoomPageCache
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -45,15 +44,25 @@ class DaoTest {
 
     @Test
     fun cacheKeepsOnlyTheNewestPages() = runTest {
-        val dao = db.cachedPages()
+        val cache = RoomPageCache(db.cachedPages())
         repeat(305) { i ->
-            dao.upsert(CachedPageEntity("https://nasser-alyamani.org/p$i", "<html>$i</html>", i.toLong()))
+            cache.put("https://nasser-alyamani.org/p$i", "<html>$i</html>")
         }
-        dao.trimTo(300)
 
-        assertEquals(300, dao.count())
-        assertNull(dao.html("https://nasser-alyamani.org/p0"))
-        assertEquals("<html>304</html>", dao.html("https://nasser-alyamani.org/p304"))
+        assertEquals(300, db.cachedPages().count())
+        assertNull(cache.get("https://nasser-alyamani.org/p0"))
+        assertEquals("<html>304</html>", cache.get("https://nasser-alyamani.org/p304"))
+    }
+
+    @Test
+    fun storesAPageFarLargerThanACursorWindow() = runTest {
+        // A real thread page on this forum is over a megabyte, and Android reads a row
+        // through a ~2MB CursorWindow. Gzipped, a page this size is a fraction of that.
+        val cache = RoomPageCache(db.cachedPages())
+        val huge = "<html><body>" + "ذكر ".repeat(400_000) + "</body></html>"
+        cache.put("https://nasser-alyamani.org/huge", huge)
+
+        assertEquals(huge, cache.get("https://nasser-alyamani.org/huge"))
     }
 
     @Test

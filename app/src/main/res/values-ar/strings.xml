@@ -25,4 +25,9 @@
     <string name="content_language_help">أي لغة تُعرض أقسامها. التطبيق يحمل العربية والإنجليزية.</string>
     <string name="language_arabic">العربية</string>
     <string name="language_english">الإنجليزية</string>
+    <string name="pinned_threads">مواضيع مثبتة</string>
+    <string name="load_more_failed">لم يتم تحميل الصفحة التالية.</string>
+    <string name="try_again">إعادة المحاولة</string>
+    <string name="add_bookmark">حفظ الموضوع</string>
+    <string name="remove_bookmark">إزالة من المحفوظات</string>
 </resources>

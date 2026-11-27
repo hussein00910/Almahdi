@@ -21,10 +21,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val appViewModel: AppViewModel = hiltViewModel()
+            val language by appViewModel.language.collectAsStateWithLifecycle()
             AlmahdiTheme {
-                // The forum is Arabic; the whole shell is laid out right-to-left
-                // regardless of the device locale.
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                // Layout direction follows the language being read, so the English
+                // sections are not laid out right-to-left.
+                val direction = when (language) {
+                    SiteLanguage.AR -> LayoutDirection.Rtl
+                    SiteLanguage.EN -> LayoutDirection.Ltr
+                }
+                CompositionLocalProvider(LocalLayoutDirection provides direction) {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background,

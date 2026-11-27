@@ -9,7 +9,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -48,15 +53,33 @@ fun ReaderScreen(
     when {
         state.loading && state.posts.isEmpty() -> LoadingPane(modifier)
         state.notice == ReaderNotice.Offline && state.posts.isEmpty() ->
-            CenteredMessage(stringResource(R.string.offline_no_copy), modifier)
+            CenteredMessage(
+                text = stringResource(R.string.offline_no_copy),
+                modifier = modifier,
+                onRetry = viewModel::retry,
+            )
         state.posts.isEmpty() -> CenteredMessage(stringResource(R.string.thread_empty), modifier)
         else -> Column(modifier = modifier.fillMaxSize()) {
-            if (state.notice == ReaderNotice.FromCache) {
-                Text(
-                    text = stringResource(R.string.showing_saved_copy),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.fillMaxWidth().padding(12.dp),
-                )
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+                IconButton(onClick = viewModel::toggleBookmark) {
+                    Icon(
+                        imageVector = if (state.bookmarked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = stringResource(
+                            if (state.bookmarked) R.string.remove_bookmark else R.string.add_bookmark,
+                        ),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                if (state.notice == ReaderNotice.FromCache) {
+                    Text(
+                        text = stringResource(R.string.showing_saved_copy),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(start = 4.dp),
+                    )
+                }
             }
             PostsView(
                 html = remember(state.posts, dark) { PostDocument.build(state.posts, dark) },

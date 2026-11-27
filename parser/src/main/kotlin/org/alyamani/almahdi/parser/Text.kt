@@ -18,7 +18,7 @@ internal object Text {
         if (text == null) return null
         val stripped = buildString(text.length) {
             for (c in text) when {
-                c == ' ' -> append(' ')
+                c == '\u00a0' -> append(' ')  // NBSP: the \s class does not match it
                 c in BIDI_MARKS -> Unit
                 else -> append(c)
             }

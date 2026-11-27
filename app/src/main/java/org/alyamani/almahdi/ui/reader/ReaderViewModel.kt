@@ -1,6 +1,5 @@
 package org.alyamani.almahdi.ui.reader
 
-import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -48,8 +47,10 @@ class ReaderViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val threadUrl: String = SiteUrls.normalize(
-        Uri.decode(savedStateHandle.get<String>(Routes.ARG_URL).orEmpty()),
+    private val threadUrl: String = SiteUrls.thread(
+        requireNotNull(savedStateHandle.get<String>(Routes.ARG_THREAD_ID)?.toIntOrNull()) {
+            "thread route is missing its ${Routes.ARG_THREAD_ID}"
+        },
     )
 
     private val _state = MutableStateFlow(ReaderUiState())

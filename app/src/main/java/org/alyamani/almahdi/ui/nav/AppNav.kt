@@ -20,7 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.alyamani.almahdi.R
-import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import org.alyamani.almahdi.ui.bookmarks.BookmarksScreen
@@ -50,7 +50,7 @@ fun AppNav(navController: NavHostController = rememberNavController()) {
                     }
                     IconButton(onClick = { navController.navigate(Routes.BOOKMARKS) }) {
                         Icon(
-                            imageVector = Icons.Filled.Bookmarks,
+                            imageVector = Icons.Filled.Favorite,
                             contentDescription = stringResource(R.string.bookmarks),
                         )
                     }

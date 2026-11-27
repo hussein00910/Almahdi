@@ -86,7 +86,8 @@ class ReaderViewModelTest {
     ) = org.alyamani.almahdi.ui.reader.ReaderViewModel(
         repository = ForumRepository(FakeSource(pages), cache),
         library = bookmarks,
-        savedStateHandle = SavedStateHandle(mapOf(Routes.ARG_URL to threadUrl)),
+        // the route carries the thread id, so no android.net.Uri is involved
+        savedStateHandle = SavedStateHandle(mapOf(Routes.ARG_THREAD_ID to "5")),
     )
 
     @Test

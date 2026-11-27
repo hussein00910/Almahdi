@@ -5,6 +5,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 
@@ -20,6 +22,11 @@ private const val SITE_HOST = "nasser-alyamani.org"
  */
 @Composable
 fun WebViewScreen(url: String, modifier: Modifier = Modifier) {
+    // Track what we asked for, not what the WebView reports: vBulletin redirects to a
+    // URL carrying a session id, so view.url never equals the requested url and a
+    // comparison against it would reload on every recomposition — wiping scroll
+    // position and anything typed into the page's form.
+    val requested = remember { mutableStateOf<String?>(null) }
     AndroidView(
         modifier = modifier.fillMaxSize(),
         factory = { context ->
@@ -45,7 +52,10 @@ fun WebViewScreen(url: String, modifier: Modifier = Modifier) {
             }
         },
         update = { view ->
-            if (view.url != url) view.loadUrl(url)
+            if (requested.value != url) {
+                requested.value = url
+                view.loadUrl(url)
+            }
         },
     )
 }

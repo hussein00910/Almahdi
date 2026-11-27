@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CachedPageDao {
 
-    @Query("SELECT html FROM cached_pages WHERE url = :url")
-    suspend fun html(url: String): String?
+    @Query("SELECT gzippedHtml FROM cached_pages WHERE url = :url")
+    suspend fun gzippedHtml(url: String): ByteArray?
 
     @Upsert
     suspend fun upsert(page: CachedPageEntity)

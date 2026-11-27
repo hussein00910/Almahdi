@@ -37,6 +37,18 @@ class HtmlSanitizerTest {
     }
 
     @Test
+    fun dropsInlineStyleThatCouldCoverTheReader() {
+        // Posts are member-written and render in a WebView, so arbitrary CSS is not
+        // allowed through; the text itself survives.
+        val clean = HtmlSanitizer.clean(
+            """<div style="position:fixed;inset:0;background:red">نص</div>""",
+        )
+        assertFalse(clean.contains("position:fixed"))
+        assertFalse(clean.contains("style"))
+        assertTrue(clean.contains("نص"))
+    }
+
+    @Test
     fun realPostContentSurvives() {
         val result = ThreadParser.parse(Fixtures.load(Fixtures.THREAD_P422668))
         val post = (result as ParseResult.Success).value.posts.single()

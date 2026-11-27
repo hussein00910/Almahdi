@@ -21,7 +21,7 @@ import org.alyamani.almahdi.ui.common.CenteredMessage
 
 @Composable
 fun BookmarksScreen(
-    onOpenThread: (String) -> Unit,
+    onOpenThread: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: BookmarksViewModel = hiltViewModel(),
 ) {
@@ -36,14 +36,14 @@ fun BookmarksScreen(
         if (state.bookmarks.isNotEmpty()) {
             item { Header(stringResource(R.string.bookmarks)) }
             items(state.bookmarks, key = { "saved-${it.url}" }) { item ->
-                Row(item.title) { onOpenThread(item.url) }
+                Row(item.title) { item.threadId?.let(onOpenThread) }
                 HorizontalDivider()
             }
         }
         if (state.recent.isNotEmpty()) {
             item { Header(stringResource(R.string.recently_read)) }
             items(state.recent, key = { "recent-${it.url}" }) { item ->
-                Row(item.title) { onOpenThread(item.url) }
+                Row(item.title) { item.threadId?.let(onOpenThread) }
                 HorizontalDivider()
             }
         }

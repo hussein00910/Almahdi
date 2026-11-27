@@ -8,7 +8,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 
 private val Ink = Color(0xFF14281D)
@@ -47,10 +46,6 @@ private val DarkColors = darkColorScheme(
 private val ReadableTypography: Typography = Typography().let { base ->
     fun TextStyle.readable(multiplier: Float) = copy(
         lineHeight = (fontSize.value * multiplier).sp,
-        lineHeightStyle = LineHeightStyle(
-            alignment = LineHeightStyle.Alignment.Center,
-            trim = LineHeightStyle.Trim.None,
-        ),
     )
     base.copy(
         bodyLarge = base.bodyLarge.readable(1.9f),

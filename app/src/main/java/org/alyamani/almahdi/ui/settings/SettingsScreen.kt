@@ -61,7 +61,8 @@ private fun LanguageRow(label: String, selected: Boolean, onSelect: () -> Unit) 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        RadioButton(selected = selected, onClick = onSelect)
+        // the Row owns the click; a second target would duplicate a11y semantics
+        RadioButton(selected = selected, onClick = null)
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
     }
 }

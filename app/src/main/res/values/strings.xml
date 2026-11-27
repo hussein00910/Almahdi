@@ -25,4 +25,9 @@
     <string name="content_language_help">Which language's sections to list. The app carries Arabic and English.</string>
     <string name="language_arabic">Arabic</string>
     <string name="language_english">English</string>
+    <string name="pinned_threads">Pinned</string>
+    <string name="load_more_failed">Could not load the next page.</string>
+    <string name="try_again">Try again</string>
+    <string name="add_bookmark">Save this thread</string>
+    <string name="remove_bookmark">Remove from saved</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -21,15 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.alyamani.almahdi.R
-import org.alyamani.almahdi.parser.SiteUrls
 import org.alyamani.almahdi.parser.ThreadSummary
 import org.alyamani.almahdi.ui.common.CenteredMessage
 import org.alyamani.almahdi.ui.common.LoadingPane
 
 @Composable
 fun ThreadsScreen(
-    onOpenSection: (String) -> Unit,
-    onOpenThread: (String) -> Unit,
+    onOpenSection: (Int) -> Unit,
+    onOpenThread: (Int) -> Unit,
     onOpenWebView: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ThreadsViewModel = hiltViewModel(),
@@ -45,44 +45,54 @@ fun ThreadsScreen(
 
     when {
         state.loading -> LoadingPane(modifier)
-        state.offline -> CenteredMessage(stringResource(R.string.offline_no_copy), modifier)
-        state.subforums.isEmpty() && state.threads.isEmpty() ->
-            CenteredMessage(stringResource(R.string.section_empty), modifier)
+        // The full-screen message is only for having nothing to show; a failed
+        // "load more" keeps the rows that are already there.
+        state.offline && state.isEmpty -> CenteredMessage(
+            text = stringResource(R.string.offline_no_copy),
+            modifier = modifier,
+            onRetry = viewModel::retry,
+        )
+        state.isEmpty -> CenteredMessage(stringResource(R.string.section_empty), modifier)
         else -> LazyColumn(modifier = modifier.fillMaxSize()) {
             if (state.fromCache) {
-                item {
-                    Text(
-                        text = stringResource(R.string.showing_saved_copy),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    )
-                }
+                item { Notice(stringResource(R.string.showing_saved_copy)) }
             }
             if (state.subforums.isNotEmpty()) {
-                item {
-                    SectionHeader(stringResource(R.string.subsections))
-                }
+                item { SectionHeader(stringResource(R.string.subsections)) }
                 items(state.subforums, key = { "forum-${it.id}" }) { node ->
                     Text(
                         text = node.title,
                         style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onOpenSection(SiteUrls.forum(node.id)) }
+                            .clickable { onOpenSection(node.id) }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                     )
                     HorizontalDivider()
                 }
-                item { SectionHeader(stringResource(R.string.threads)) }
             }
-            items(state.threads, key = { "thread-${it.id}" }) { thread ->
-                ThreadRow(thread = thread, onClick = { onOpenThread(SiteUrls.thread(thread.id)) })
-                HorizontalDivider()
+            if (state.pinned.isNotEmpty()) {
+                item { SectionHeader(stringResource(R.string.pinned_threads)) }
+                threadRows(state.pinned, prefix = "pinned", onOpenThread = onOpenThread)
             }
-            if (state.hasMore) {
+            if (state.threads.isNotEmpty()) {
+                if (state.subforums.isNotEmpty() || state.pinned.isNotEmpty()) {
+                    item { SectionHeader(stringResource(R.string.threads)) }
+                }
+                threadRows(state.threads, prefix = "thread", onOpenThread = onOpenThread)
+            }
+            if (state.loadMoreFailed) {
+                item {
+                    Notice(stringResource(R.string.load_more_failed))
+                    TextButton(
+                        onClick = viewModel::loadMore,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    ) { Text(stringResource(R.string.try_again)) }
+                }
+            } else if (state.hasMore) {
                 item {
                     if (state.loadingMore) {
-                        LoadingRow()
+                        Notice(stringResource(R.string.loading))
                     } else {
                         TextButton(
                             onClick = viewModel::loadMore,
@@ -92,6 +102,19 @@ fun ThreadsScreen(
                 }
             }
         }
+    }
+}
+
+/** Keys are prefixed per group: a pinned thread also appears nowhere else, but the
+ *  prefix keeps the two lists independent if that ever changes. */
+private fun LazyListScope.threadRows(
+    threads: List<ThreadSummary>,
+    prefix: String,
+    onOpenThread: (Int) -> Unit,
+) {
+    items(threads, key = { "$prefix-${it.id}" }) { thread ->
+        ThreadRow(thread = thread, onClick = { onOpenThread(thread.id) })
+        HorizontalDivider()
     }
 }
 
@@ -106,9 +129,9 @@ private fun SectionHeader(text: String) {
 }
 
 @Composable
-private fun LoadingRow() {
+private fun Notice(text: String) {
     Text(
-        text = stringResource(R.string.loading),
+        text = text,
         style = MaterialTheme.typography.bodySmall,
         modifier = Modifier.fillMaxWidth().padding(16.dp),
     )

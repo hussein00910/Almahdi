@@ -52,13 +52,14 @@ class ForumRepository @Inject constructor(
         fetched.getOrNull()?.let { html ->
             return when (val parsed = parse(html)) {
                 is ParseResult.Success -> {
-                    cache.put(key, html)
+                    // Storing is best effort: a full disk must not fail a good page.
+                    runCatching { cache.put(key, html) }
                     Loaded.Fresh(parsed.value)
                 }
                 is ParseResult.Failure -> Loaded.NeedsWebView(key)
             }
         }
-        val stored = cache.get(key) ?: return Loaded.Offline
+        val stored = runCatching { cache.get(key) }.getOrNull() ?: return Loaded.Offline
         return when (val parsed = parse(stored)) {
             is ParseResult.Success -> Loaded.Cached(parsed.value)
             is ParseResult.Failure -> Loaded.Offline

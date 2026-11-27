@@ -20,13 +20,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.alyamani.almahdi.R
 import org.alyamani.almahdi.parser.ForumNode
-import org.alyamani.almahdi.parser.SiteUrls
 import org.alyamani.almahdi.ui.common.CenteredMessage
 import org.alyamani.almahdi.ui.common.LoadingPane
 
 @Composable
 fun SectionsScreen(
-    onOpenSection: (String) -> Unit,
+    onOpenSection: (Int) -> Unit,
     onOpenWebView: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SectionsViewModel = hiltViewModel(),
@@ -48,7 +47,7 @@ fun SectionsScreen(
             CenteredMessage(stringResource(R.string.no_sections), modifier)
         else -> LazyColumn(modifier = modifier.fillMaxSize()) {
             items(state.nodes, key = { it.id }) { node ->
-                SectionRow(node = node, onClick = { onOpenSection(SiteUrls.forum(node.id)) })
+                SectionRow(node = node, onClick = { onOpenSection(node.id) })
                 HorizontalDivider()
             }
         }

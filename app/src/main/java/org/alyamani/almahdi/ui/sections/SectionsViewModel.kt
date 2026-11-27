@@ -41,7 +41,7 @@ class SectionsViewModel @Inject constructor(
             // Re-reads the front page whenever the reader switches language.
             settings.language.collectLatest { language ->
                 _state.value = _state.value.copy(loading = true, language = language, error = null)
-                apply(language, repository.sections(language))
+                show(language, repository.sections(language))
             }
         }
     }
@@ -50,7 +50,7 @@ class SectionsViewModel @Inject constructor(
         viewModelScope.launch {
             val language = _state.value.language
             _state.value = _state.value.copy(loading = true, error = null)
-            apply(language, repository.sections(language))
+            show(language, repository.sections(language))
         }
     }
 
@@ -58,7 +58,7 @@ class SectionsViewModel @Inject constructor(
         _state.value = _state.value.copy(webViewUrl = null)
     }
 
-    private fun apply(language: SiteLanguage, loaded: Loaded<List<ForumNode>>) {
+    private fun show(language: SiteLanguage, loaded: Loaded<List<ForumNode>>) {
         _state.value = when (loaded) {
             is Loaded.Fresh -> SectionsUiState(loading = false, language = language, nodes = loaded.value)
             is Loaded.Cached -> SectionsUiState(

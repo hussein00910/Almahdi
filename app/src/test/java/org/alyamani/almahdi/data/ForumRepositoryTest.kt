@@ -69,6 +69,7 @@ class ForumRepositoryTest {
 
         assertTrue(loaded is Loaded.Cached)
         assertEquals(33, (loaded as Loaded.Cached).value.subforums.single().id)
+        assertTrue(loaded.value.pinned.isEmpty())
     }
 
     @Test

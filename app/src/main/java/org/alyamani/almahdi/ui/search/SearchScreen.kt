@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.alyamani.almahdi.R
+import org.alyamani.almahdi.parser.SiteUrls
 import org.alyamani.almahdi.ui.common.WebViewScreen
 
 /**
@@ -29,8 +30,11 @@ fun SearchScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth().padding(12.dp),
         )
         WebViewScreen(
-            url = "https://nasser-alyamani.org/search.php?search_type=1",
-            modifier = Modifier.fillMaxSize(),
+            url = SiteUrls.BASE + "/search.php?search_type=1",
+            // weight, not fillMaxSize: the notice above takes height, and filling the
+            // parent would push the form's verification field and submit button off
+            // the bottom of the screen.
+            modifier = Modifier.weight(1f),
         )
     }
 }

@@ -20,7 +20,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.alyamani.almahdi.R
+import androidx.compose.material.icons.filled.Bookmarks
+import org.alyamani.almahdi.ui.bookmarks.BookmarksScreen
 import org.alyamani.almahdi.ui.common.WebViewScreen
+import org.alyamani.almahdi.ui.reader.ReaderScreen
 import org.alyamani.almahdi.ui.sections.SectionsScreen
 import org.alyamani.almahdi.ui.threads.ThreadsScreen
 
@@ -34,6 +37,14 @@ fun AppNav(navController: NavHostController = rememberNavController()) {
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = { navController.navigate(Routes.BOOKMARKS) }) {
+                        Icon(
+                            imageVector = Icons.Filled.Bookmarks,
+                            contentDescription = stringResource(R.string.bookmarks),
+                        )
+                    }
+                },
                 navigationIcon = {
                     if (canGoBack) {
                         IconButton(onClick = { navController.popBackStack() }) {
@@ -63,6 +74,16 @@ fun AppNav(navController: NavHostController = rememberNavController()) {
                     onOpenSection = { navController.navigate(Routes.section(it)) },
                     onOpenThread = { navController.navigate(Routes.thread(it)) },
                     onOpenWebView = { navController.navigate(Routes.web(it)) },
+                )
+            }
+            composable(Routes.THREAD) {
+                ReaderScreen(
+                    onOpenWebView = { navController.navigate(Routes.web(it)) },
+                )
+            }
+            composable(Routes.BOOKMARKS) {
+                BookmarksScreen(
+                    onOpenThread = { navController.navigate(Routes.thread(it)) },
                 )
             }
             composable(Routes.WEB) { backStackEntry ->

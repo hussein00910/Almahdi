@@ -12,4 +12,10 @@
     <string name="showing_saved_copy">لا يوجد اتصال — تُعرض النسخة المحفوظة.</string>
     <string name="section_counts">المواضيع: %1$d · المشاركات: %2$d</string>
     <string name="replies_count">%1$d تعليقات</string>
+    <string name="thread_empty">لا توجد مشاركات في هذا الموضوع.</string>
+    <string name="next_page">الصفحة التالية</string>
+    <string name="previous_page">الصفحة السابقة</string>
+    <string name="bookmarks">المفضلة</string>
+    <string name="recently_read">المقروء حديثاً</string>
+    <string name="library_empty">لا شيء محفوظ بعد. افتح موضوعاً واحفظه ليظهر هنا.</string>
 </resources>

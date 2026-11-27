@@ -39,7 +39,7 @@ class HtmlSanitizerTest {
     @Test
     fun realPostContentSurvives() {
         val result = ThreadParser.parse(Fixtures.load(Fixtures.THREAD_P422668))
-        val post = (result as ParseResult.Success).value.items.single()
+        val post = (result as ParseResult.Success).value.posts.single()
         val clean = HtmlSanitizer.clean(post.contentHtml)
         assertTrue(clean.contains("الإمام المهديّ"))
         assertFalse(clean.contains("<script", ignoreCase = true))

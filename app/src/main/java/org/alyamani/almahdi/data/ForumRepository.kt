@@ -2,13 +2,12 @@ package org.alyamani.almahdi.data
 
 import org.alyamani.almahdi.parser.ForumNode
 import org.alyamani.almahdi.parser.LanguageCatalog
-import org.alyamani.almahdi.parser.Page
 import org.alyamani.almahdi.parser.ParseResult
-import org.alyamani.almahdi.parser.Post
 import org.alyamani.almahdi.parser.SectionContent
 import org.alyamani.almahdi.parser.SectionParser
 import org.alyamani.almahdi.parser.SiteLanguage
 import org.alyamani.almahdi.parser.SiteUrls
+import org.alyamani.almahdi.parser.ThreadContent
 import org.alyamani.almahdi.parser.ThreadParser
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -33,7 +32,7 @@ class ForumRepository @Inject constructor(
     suspend fun section(url: String): Loaded<SectionContent> = load(url, SectionParser::parse)
 
     /** One page of a thread's posts. */
-    suspend fun thread(url: String): Loaded<Page<Post>> = load(url, ThreadParser::parse)
+    suspend fun thread(url: String): Loaded<ThreadContent> = load(url, ThreadParser::parse)
 
     private fun List<ForumNode>.inLanguage(language: SiteLanguage): List<ForumNode> =
         filter { LanguageCatalog.languageOf(it.id) == language }

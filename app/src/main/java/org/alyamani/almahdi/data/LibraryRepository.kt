@@ -14,18 +14,18 @@ import javax.inject.Singleton
 class LibraryRepository @Inject constructor(
     private val bookmarks: BookmarkDao,
     private val reading: ReadingDao,
-) {
+) : BookmarkStore {
 
     fun observeBookmarks(): Flow<List<BookmarkEntity>> = bookmarks.observeAll()
 
-    fun observeIsBookmarked(url: String): Flow<Boolean> =
+    override fun observeIsBookmarked(url: String): Flow<Boolean> =
         bookmarks.observeIsBookmarked(SiteUrls.normalize(url))
 
     fun observeRecent(limit: Int = RECENT_LIMIT): Flow<List<ReadingEntity>> =
         reading.observeRecent(limit)
 
     /** Adds the page or removes it, and returns whether it is saved afterwards. */
-    suspend fun toggleBookmark(url: String, title: String): Boolean {
+    override suspend fun toggleBookmark(url: String, title: String): Boolean {
         val key = SiteUrls.normalize(url)
         return if (bookmarks.isBookmarked(key)) {
             bookmarks.delete(key)
@@ -36,7 +36,7 @@ class LibraryRepository @Inject constructor(
         }
     }
 
-    suspend fun recordRead(url: String, title: String) {
+    override suspend fun recordRead(url: String, title: String) {
         reading.upsert(ReadingEntity(SiteUrls.normalize(url), title, System.currentTimeMillis()))
         reading.trimTo(HISTORY_LIMIT)
     }

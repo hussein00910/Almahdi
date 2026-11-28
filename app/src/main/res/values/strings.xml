@@ -20,9 +20,9 @@
     <string name="library_empty">Nothing saved yet. Open a thread and save it to find it here.</string>
     <string name="search">Search</string>
     <string name="settings">Settings</string>
-    <string name="search_runs_on_site">The forum asks a verification question before searching, so search opens the site's own page. Fill it in there and the results open here.</string>
+    <string name="search_runs_on_site">The forum asks a verification question before searching, so search opens the site\'s own page. Fill it in there and the results open here.</string>
     <string name="content_language">Content language</string>
-    <string name="content_language_help">Which language's sections to list. The app carries Arabic and English.</string>
+    <string name="content_language_help">Which language\'s sections to list. The app carries Arabic and English.</string>
     <string name="language_arabic">Arabic</string>
     <string name="language_english">English</string>
     <string name="pinned_threads">Pinned</string>

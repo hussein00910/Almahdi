@@ -9,7 +9,13 @@ plugins {
 
 android {
     namespace = "org.alyamani.almahdi"
-    compileSdk = 37
+    // The current Compose artifacts require API 37.1 or later (CI said so: "at least
+    // 37.1, for example 37.2").
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "org.alyamani.almahdi"

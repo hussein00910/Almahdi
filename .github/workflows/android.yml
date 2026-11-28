@@ -84,7 +84,13 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --install "platforms;android-37"
+          # Package naming for API 37 is not guaranteed to be `android-37`; list what the
+          # runner's sdkmanager offers and install the API 37 platform it actually names.
+          "$SDKMANAGER" --list 2>/dev/null | grep -E "platforms;android-3[6-9]" || true
+          PKG=$("$SDKMANAGER" --list 2>/dev/null | grep -oE "platforms;android-37[0-9.]*" | sort -uV | head -1)
+          echo "Installing: $PKG"
+          test -n "$PKG"
+          "$SDKMANAGER" --install "$PKG"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

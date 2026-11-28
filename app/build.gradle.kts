@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
@@ -10,7 +9,7 @@ plugins {
 
 android {
     namespace = "org.alyamani.almahdi"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "org.alyamani.almahdi"
@@ -19,9 +18,6 @@ android {
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // The app reads a right-to-left Arabic site; keep RTL assets even if a
-        // future locale list changes.
-        resourceConfigurations += setOf("ar", "en")
     }
 
     buildTypes {
@@ -38,6 +34,11 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Only Arabic and English are shipped (the site is read in these two).
+    androidResources {
+        localeFilters += listOf("ar", "en")
     }
 
     buildFeatures {

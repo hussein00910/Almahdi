@@ -1,11 +1,12 @@
 # Versions checked against official sources on 2026-11-27. Source for each is noted
 # so they can be re-verified rather than trusted blindly.
 [versions]
-# AGP 8.13.2 is the last 8.x stable (mvnrepository, 2025-12-11). AGP 9.x exists
-# (9.5.1, Oct 2026) but 9.0 removed the old DSL and made Kotlin built-in; an older
-# AGP opens fine in a newer Android Studio while a newer AGP breaks an older one,
-# so 8.13.2 is the safer floor for an unknown Studio version.
-agp = "8.13.2"
+# AGP 9.5.3 is the latest stable 9.x (dl.google.com maven-metadata, 2026-11-28). The
+# current Compose 1.13 / Core 1.19 / Lifecycle 2.11 / Navigation 2.10 artifacts require
+# AGP 9.1+ and compileSdk 37 (CI proved it with 33 AAR-metadata errors on AGP 8.13.2).
+# AGP 9.5: Gradle 9.6.0, JDK 17, max API 37 (developer.android.com/build/releases/agp-9-5-0-release-notes).
+# AGP 9 makes Kotlin built-in, so the org.jetbrains.kotlin.android plugin is not applied.
+agp = "9.5.3"
 # kotlinlang.org/docs/ksp-quickstart.html pairs Kotlin 2.4.21 with KSP 2.3.12.
 kotlin = "2.4.21"
 ksp = "2.3.12"
@@ -19,12 +20,9 @@ navigation = "2.10.2"
 datastore = "1.3.0"
 # developer.android.com/jetpack/androidx/releases/room
 room = "2.8.5"
-# dagger.dev/hilt/gradle-setup lists 2.60.1, but Dagger 2.59 (2026-01-21) made AGP 9
-# a hard requirement for the Hilt Gradle plugin, and this project pins AGP 8.13.2 so it
-# opens in an older Android Studio. 2.58 is the last release that works with AGP 8.
-# CI proved this: 2.60.1 failed with "only compatible with AGP 9.0.0 or higher".
-# Raising Hilt means raising AGP to 9 as well.
-hilt = "2.58"
+# dagger.dev/hilt/gradle-setup lists 2.60.1; Dagger 2.59+ requires AGP 9, which this
+# project now uses.
+hilt = "2.60.1"
 hiltNavigationCompose = "1.3.0"
 # mvnrepository com.squareup.okhttp3:okhttp (5.5.1, 2026-10-23)
 okhttp = "5.5.1"
@@ -65,7 +63,6 @@ androidx-room-testing = { group = "androidx.room", name = "room-testing", versio
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

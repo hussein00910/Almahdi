@@ -11,6 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.alyamani.almahdi.parser.SiteLanguage
 import org.alyamani.almahdi.ui.nav.AppNav
 import org.alyamani.almahdi.ui.theme.AlmahdiTheme
 import dagger.hilt.android.AndroidEntryPoint
